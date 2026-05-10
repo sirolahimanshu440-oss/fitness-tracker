@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-dark: #050510;
+  --color-cyber-panel: #0d0f1c;
+  --color-neon-blue: #00d2ff;
+  --color-neon-purple: #b300ff;
+  --color-neon-pink: #ff007f;
+  --color-neon-green: #00ff66;
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+@layer base {
+  body {
+    @apply bg-cyber-dark text-white font-sans antialiased min-h-screen;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(179, 0, 255, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-cyber-panel/60 backdrop-blur-md border border-white/10 rounded-2xl shadow-xl;
+  }
+  
+  .neon-text-blue {
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.7), 0 0 20px rgba(0, 210, 255, 0.5);
+    @apply text-neon-blue;
+  }
+  
+  .neon-text-purple {
+    text-shadow: 0 0 10px rgba(179, 0, 255, 0.7), 0 0 20px rgba(179, 0, 255, 0.5);
+    @apply text-neon-purple;
+  }
+  
+  .neon-button {
+    @apply relative overflow-hidden rounded-lg px-6 py-3 font-semibold text-white transition-all duration-300;
+    background: linear-gradient(90deg, var(--color-neon-blue), var(--color-neon-purple));
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+  }
+  
+  .neon-button:hover {
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.7), 0 0 10px rgba(179, 0, 255, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .input-neon {
+    @apply w-full bg-cyber-panel/50 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-neon-blue focus:ring-1 focus:ring-neon-blue transition-all;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff, 0 0 30px #00d2ff; }
+  to { text-shadow: 0 0 20px #b300ff, 0 0 30px #b300ff, 0 0 40px #b300ff; }
+}
